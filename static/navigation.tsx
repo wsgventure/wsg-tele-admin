@@ -39,6 +39,11 @@ export const NAVIGATION: Navigation = [
         title: "List",
         icon: <ListOutlinedIcon />,
       },
+      {
+        segment: "/daily-active-subscribers",
+        title: "Daily Active Subscribers",
+        icon: <ListOutlinedIcon />,
+      },
     ],
   },
   {

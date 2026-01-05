@@ -15,6 +15,7 @@ import { resetAuth } from "@/lib/store/slices/authSlice";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { PageContainer } from "@toolpad/core/PageContainer";
 import {
+  useListDailyActiveSubscribersQuery,
   useMembershipsQuery,
   useUsersQuery,
 } from "@/lib/store/slices/apiSlice";
@@ -26,8 +27,9 @@ interface Props {
 function DashboardRootLayout({ children }: Readonly<Props>) {
   // One time initial fetches
   useOnlineStatus();
-  useUsersQuery({ page: 1, limit: 10000 });
-  useMembershipsQuery(null);
+  // useUsersQuery({ page: 1, limit: 10000 });
+  // useMembershipsQuery(null);
+  useListDailyActiveSubscribersQuery(null);
 
   const user = useAppSelector((state) => state.user);
   const dispatch = useAppDispatch();

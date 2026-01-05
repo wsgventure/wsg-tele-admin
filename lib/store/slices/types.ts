@@ -29,6 +29,7 @@ export interface UserState {
   firstName: string | null;
   lastName: string | null;
   email: string | null;
+  kycStatus: string | null;
   birthdate: string | null;
   address: {
     addressLine1: string | null;

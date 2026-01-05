@@ -32,9 +32,12 @@ function MembershipListPage() {
       headerName: "Total Price",
       type: "number",
       width: 100,
-      valueFormatter: (value) => `₹ ${value}`,
+      renderCell: (params) => {
+        const p = params.row.price;
+        const gst = params.row.price * 0.18;
+        return `₹ ${Number(p + gst).toFixed(2)}`;
+      },
     },
-    { field: "credits", headerName: "Credits", type: "number", width: 150 },
     {
       field: "duration",
       headerName: "Duration",
@@ -42,27 +45,8 @@ function MembershipListPage() {
       renderCell: (params) => `${params.value.value} ${params.value.unit}`,
     },
     {
-      field: "isFreePlan",
-      headerName: "Free Plan",
-      type: "boolean",
-      width: 100,
-    },
-    {
-      field: "isDefaultPlan",
-      headerName: "Default Plan",
-      type: "boolean",
-      width: 100,
-    },
-    {
-      field: "isSpecialUserPlan",
-      headerName: "Spl. User Access",
-      type: "boolean",
-      width: 120,
-    },
-    { field: "isActive", headerName: "Active", type: "boolean", width: 100 },
-    {
-      field: "permissions",
-      headerName: "Screens",
+      field: "features",
+      headerName: "Features",
       width: 200,
       renderCell: (params) => {
         return (
@@ -75,6 +59,7 @@ function MembershipListPage() {
         );
       },
     },
+    { field: "isActive", headerName: "Active", type: "boolean", width: 100 },
     {
       field: "createdAt",
       headerName: "Created At",

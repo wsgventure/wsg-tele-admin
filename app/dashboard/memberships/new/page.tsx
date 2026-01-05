@@ -44,42 +44,23 @@ interface MembershipFormValues {
   name: membershipItem["name"];
   description: membershipItem["description"];
   price: membershipItem["price"];
-  credits: membershipItem["credits"];
   duration: membershipItem["duration"];
   features: membershipItem["features"]; // For simplicity, treating it as a comma-separated string
   totalPrice: number;
-  permissions: membershipItem["permissions"];
   isActive: membershipItem["isActive"] | undefined;
-  isFreePlan: membershipItem["isFreePlan"] | undefined;
-  isDefaultPlan: membershipItem["isDefaultPlan"] | undefined;
-  isSpecialUserAccessPlan:
-    | membershipItem["isSpecialUserAccessPlan"]
-    | undefined;
 }
 
 const initialValues: MembershipFormValues = {
   name: "",
   description: "",
   price: 0,
-  credits: 0,
   duration: {
     value: 0,
     unit: "months",
   },
   features: [],
   totalPrice: 0,
-  permissions: {
-    isLearningCenterScreen: true,
-    isMarketDealScreen: false,
-    isMarketDerivativeScreen: false,
-    isMarketPreOpenScreen: false,
-    isMarketSnapshotScreen: false,
-    isStockScreenerScreen: false,
-  },
   isActive: true,
-  isDefaultPlan: false,
-  isFreePlan: false,
-  isSpecialUserAccessPlan: false,
 };
 
 const validationSchema = Yup.object({
@@ -88,7 +69,6 @@ const validationSchema = Yup.object({
   price: Yup.number()
     .required("Price is required")
     .min(1, "Price must be positive"),
-  credits: Yup.number().optional().min(0, "credits must be positive"),
   duration: Yup.object({
     value: Yup.number()
       .required("Duration value is required")
@@ -142,11 +122,9 @@ const MembershipForm: React.FC = () => {
     initialValues,
     validationSchema,
     onSubmit: (params) => {
+      console.log("params", params);
       const values = {
         ...params,
-        // isDefaultPlan: false,
-        // isFreePlan: false,
-        // isSpecialUserAccessPlan: false,
         totalPrice: undefined,
       };
 
@@ -168,30 +146,22 @@ const MembershipForm: React.FC = () => {
       );
       setIsUpdate(true);
       if (membership) {
+        const gstAmt = membership.price * 0.18;
+        const totalAmt = membership.price + gstAmt;
         setTimeout(() => {
           formik.setValues({
             name: membership.name,
             description: membership.description,
             price: membership.price,
-            credits: membership.credits,
             duration: membership.duration,
             features: membership.features,
-            totalPrice: membership.price,
-            permissions: membership.permissions,
+            totalPrice: totalAmt,
             isActive: membership.isActive,
-            isDefaultPlan: membership.isDefaultPlan,
-            isFreePlan: membership.isFreePlan,
-            isSpecialUserAccessPlan: membership.isSpecialUserAccessPlan,
           });
-
-          const trueKeys = Object.keys(membership.permissions).filter(
-            (key) => (membership.permissions as any)[key] == true
-          );
-          setScreenPermissions(trueKeys);
         }, 100);
       }
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -239,7 +209,7 @@ const MembershipForm: React.FC = () => {
                 variant="outlined"
               />
             </Grid>
-            <Grid item xs={12} md={4}>
+            <Grid item xs={12} md={6}>
               <TextField
                 fullWidth
                 label="Price"
@@ -270,7 +240,7 @@ const MembershipForm: React.FC = () => {
               />
             </Grid>
 
-            <Grid item xs={12} md={4}>
+            <Grid item xs={12} md={6}>
               <TextField
                 fullWidth
                 label="Total Price Inc GST"
@@ -299,25 +269,7 @@ const MembershipForm: React.FC = () => {
               />
             </Grid>
 
-            <Grid item xs={12} md={4}>
-              <TextField
-                fullWidth
-                label="Chat Credits"
-                name="credits"
-                type="number"
-                value={formik.values.credits || null}
-                onChange={(e) => {
-                  const { value } = e.target;
-                  formik.setFieldValue("credits", parseInt(value));
-                }}
-                error={formik.touched.credits && Boolean(formik.errors.credits)}
-                helperText={formik.touched.credits && formik.errors.credits}
-                required
-                variant="outlined"
-              />
-            </Grid>
-
-            <Grid item xs={12} md={6} xl={3}>
+            <Grid item xs={12} md={6}>
               <TextField
                 fullWidth
                 label="Duration Value"
@@ -341,7 +293,7 @@ const MembershipForm: React.FC = () => {
               />
             </Grid>
 
-            <Grid item xs={12} md={6} xl={3}>
+            <Grid item xs={12} md={6}>
               <TextField
                 fullWidth
                 label="Duration Unit"
@@ -391,100 +343,10 @@ const MembershipForm: React.FC = () => {
                   Boolean(formik.errors.features) &&
                   formik.errors.features?.toString()
                 }
+                rows={10}
+                multiline
                 required
                 variant="outlined"
-              />
-            </Grid>
-
-            <Grid item xs={12}>
-              <FormControl sx={{ width: "100%" }}>
-                <InputLabel id="screen-permission">Screens</InputLabel>
-                <Select
-                  labelId="screen-permission"
-                  id="permissions"
-                  multiple
-                  value={screenPermissions}
-                  fullWidth
-                  error={
-                    formik.touched.permissions &&
-                    Boolean(formik.errors.permissions)
-                  }
-                  onChange={(e) => {
-                    const { value } = e.target;
-                    if (Array.isArray(value)) {
-                      value.forEach((screen: string) => {
-                        formik.setFieldValue(`permissions[${screen}]`, true);
-                      });
-                    }
-                    setScreenPermissions(value);
-                  }}
-                  input={
-                    <OutlinedInput
-                      id="select-multiple-chip"
-                      fullWidth
-                      label="Screens"
-                    />
-                  }
-                  renderValue={(selected) => {
-                    return (
-                      <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
-                        {selected.map((value: any, index: number) => (
-                          <Chip
-                            key={index}
-                            label={
-                              Screens.find((item) => item.value === value)
-                                ?.label
-                            }
-                          />
-                        ))}
-                      </Box>
-                    );
-                  }}
-                >
-                  {Screens.map((screen, index) => (
-                    <MenuItem key={index} value={screen.value}>
-                      {screen.label}
-                    </MenuItem>
-                  ))}
-                </Select>
-                <FormHelperText error={screenPermissions.length === 0}>
-                  {screenPermissions.length === 0 && "Screens required"}
-                </FormHelperText>
-              </FormControl>
-            </Grid>
-
-            <Grid item xs={12} md={3}>
-              <FormControlLabel
-                onChange={(_e, checked) => {
-                  formik.setFieldValue("isDefaultPlan", checked);
-                }}
-                disabled={formik.isSubmitting}
-                control={<Switch checked={formik.values.isDefaultPlan} />}
-                label="Default Plan"
-              />
-            </Grid>
-
-            <Grid item xs={12} md={3}>
-              <FormControlLabel
-                onChange={(_e, checked) => {
-                  formik.setFieldValue("isFreePlan", checked);
-                }}
-                disabled={formik.isSubmitting}
-                control={<Switch checked={formik.values.isFreePlan} />}
-                label="Free Plan"
-              />
-            </Grid>
-
-            <Grid item xs={12} md={3}>
-              <FormControlLabel
-                onChange={(_e, checked) => {
-                  formik.setFieldValue("isSpecialUserAccessPlan", checked);
-                }}
-                disabled={formik.isSubmitting}
-                control={
-                  <Switch checked={formik.values.isSpecialUserAccessPlan} />
-                }
-                label="Special Users Plan"
               />
             </Grid>
 

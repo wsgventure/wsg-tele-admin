@@ -10,8 +10,8 @@ const API_ENDPOINTS = {
   WEBPUSHSUBSCRIPTION: "/common/push/subscription",
   NOTIFICATIONS: "/common/notifications",
   AddNOTIFICATION: "/admin/notifications",
-  USERS: "/admin/users",
-  USERDETAILSBYID: "/admin/users/:id",
+  USERS: "/users",
+  USERDETAILSBYID: "/users/:id",
   SPECIALACCESSUSERS: "/admin/special-access",
   NSEPREMARKETDATA: "/common/nse/pre-market",
   NSEREPORTSDAILYBULKDEALS: "/common/nse/reports/bulk-deals-today",
@@ -19,9 +19,9 @@ const API_ENDPOINTS = {
   NSEREPORTSINDICESDATA: "/common/nse/reports/indices",
   COUPONS: "/common/coupons",
   ADDCOUPONS: "/admin/coupons",
-  MEMBERSHIPS: "/common/memberships",
-  ADDMEMBERSHIPS: "/admin/memberships",
-  UPDATEMEMBERSHIP: (id: string) => `/admin/memberships/${id}`,
+  MEMBERSHIPS: "/memberships",
+  ADDMEMBERSHIPS: "/memberships",
+  UPDATEMEMBERSHIP: (id: string) => `/memberships/${id}`,
 
   UPLOADMEDIA: "/admin/upload-media",
   LISTMEDIA: "/admin/list-media",
@@ -31,17 +31,11 @@ const API_ENDPOINTS = {
   UPDATEFUNDDETAILS: "/admin/funds/{:id}",
   FUNDDETAILSBYID: "/admin/funds/{:id}",
   ADDSPECIALUSERS: "/admin/specialuser",
-  LISTPAYMENT: "/user/transactions",
+  LISTPAYMENT: "/users/transactions",
   ADDPAYMENT: "/admin/payment",
-  LISTSUBSCRIPTION: "/admin/subscriptions",
+  LISTSUBSCRIPTION: "/subscriptions",
+  LISTDAILYACTIVESUBSCRIBERS: "/subscriptions/daily-active-subscribers",
   LISTQUERY: "/common/queries",
-  LISTWEBINARS: "/common/webinars",
-  ADDWEBINARS: "/admin/addwebinar",
-
-  MEDIAUPLOADSIGNEDURL: "/presigned-upload",
-
-  LISTCOURSES: "/common/courses",
-  ADDCOURSE: "/admin/courses",
 };
 
 export default API_ENDPOINTS;

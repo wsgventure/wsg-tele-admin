@@ -9,17 +9,26 @@ import moment from "moment";
 import CONSTANTS from "@/constants/constant";
 
 const columns: GridColDef[] = [
-  { field: "id", headerName: "ID", width: 200 },
-  { field: "userId", headerName: "User ID", width: 200 },
+  { field: "id", headerName: "ID", width: 50 },
+  {
+    field: "user",
+    headerName: "User ID",
+    width: 200,
+    renderCell: (params) => (params.value ? params.value.email : "N/A"),
+  },
   { field: "amount", headerName: "Amount", width: 150 },
   { field: "currency", headerName: "Currency", width: 100 },
   { field: "paymentMode", headerName: "Payment Mode", width: 150 },
   { field: "transactionId", headerName: "Transaction ID", width: 200 },
   { field: "paymentStatus", headerName: "Payment Status", width: 150 },
-  { field: "additionalCharges", headerName: "Additional Charges", width: 150 },
   { field: "gst", headerName: "GST", width: 100 },
   { field: "itemType", headerName: "Item Type", width: 150 },
-  { field: "item", headerName: "Item ID", width: 150 },
+  {
+    field: "item",
+    headerName: "Item",
+    width: 150,
+    renderCell: (params) => (params.value ? params.value.name : "N/A"),
+  },
   {
     field: "createdAt",
     headerName: "Created At",

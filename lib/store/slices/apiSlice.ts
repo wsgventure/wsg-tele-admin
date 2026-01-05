@@ -71,9 +71,10 @@ export const apiSlice = createApi({
           const {
             data: { data },
           } = await queryFulfilled;
-          localStorage.setItem("access_token", data.tokens.accessToken);
-          localStorage.setItem("refresh_token", data.tokens.refreshToken);
-          dispatch(signin(data.tokens));
+
+          localStorage.setItem("access_token", data.user.tokens.accessToken);
+          localStorage.setItem("refresh_token", data.user.tokens.refreshToken);
+          dispatch(signin(data.user.tokens));
           dispatch(initializeUser(data.user));
         } catch (response: any) {
           if (response.error.status === 500) {
@@ -96,7 +97,7 @@ export const apiSlice = createApi({
           const {
             data: { data },
           } = await queryFulfilled;
-          dispatch(signin(data.tokens));
+          dispatch(signin(data.user.tokens));
           dispatch(initializeUser(data.user));
         } catch (response: any) {
           dispatch(showErrorSnackbar(response.error.data.error));
@@ -113,6 +114,12 @@ export const apiSlice = createApi({
     listSubscription: builder.query({
       query: () => ({
         url: API_ENDPOINTS.LISTSUBSCRIPTION,
+      }),
+    }),
+
+    listDailyActiveSubscribers: builder.query({
+      query: () => ({
+        url: API_ENDPOINTS.LISTDAILYACTIVESUBSCRIBERS,
       }),
     }),
 
@@ -213,4 +220,5 @@ export const {
   useListPaymentQuery,
   useListSubscriptionQuery,
   useUpdateMembershipMutation,
+  useListDailyActiveSubscribersQuery,
 } = apiSlice;

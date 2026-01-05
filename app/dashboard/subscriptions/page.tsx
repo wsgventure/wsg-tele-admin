@@ -19,7 +19,9 @@ const columns: GridColDef[] = [
     headerName: "User",
     width: 100,
     renderCell: (params) => {
-      return <Box>{JSON.stringify(params.value)}</Box>;
+      return params.value
+        ? `${params.value.firstName} ${params.value.lastName}, ${params.value.email}`
+        : "N/A";
     },
   },
   {
@@ -33,7 +35,7 @@ const columns: GridColDef[] = [
     headerName: "Item",
     width: 180,
     renderCell: (params) => {
-      return <Box>{JSON.stringify(params.value)}</Box>;
+      return params.value?.name || "N/A";
     },
   },
   {

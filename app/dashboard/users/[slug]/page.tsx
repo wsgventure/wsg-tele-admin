@@ -84,27 +84,27 @@ function UserProfilePage({ params }: { params: { slug: string } }) {
           subheader={
             <Typography variant="subtitle2">{values.user?.email}</Typography>
           }
-          action={
-            <Stack spacing={2} mt={isMobile ? 2 : 0}>
-              <Button
-                variant="contained"
-                color="info"
-                size="small"
-                startIcon={<NotificationAddOutlinedIcon />}
-              >
-                Notify
-              </Button>
+          // action={
+          //   <Stack spacing={2} mt={isMobile ? 2 : 0}>
+          //     <Button
+          //       variant="contained"
+          //       color="info"
+          //       size="small"
+          //       startIcon={<NotificationAddOutlinedIcon />}
+          //     >
+          //       Notify
+          //     </Button>
 
-              <Button
-                variant="contained"
-                color="error"
-                size="small"
-                startIcon={<NotificationAddOutlinedIcon />}
-              >
-                Block
-              </Button>
-            </Stack>
-          }
+          //     <Button
+          //       variant="contained"
+          //       color="error"
+          //       size="small"
+          //       startIcon={<NotificationAddOutlinedIcon />}
+          //     >
+          //       Block
+          //     </Button>
+          //   </Stack>
+          // }
         />
       </Card>
 
@@ -124,6 +124,7 @@ function UserProfilePage({ params }: { params: { slug: string } }) {
               { label: "lastName", text: values.user?.lastName },
               { label: "email", text: values.user?.email },
               { label: "mobileNumber", text: values.user?.mobileNumber },
+              { label: "KYC Status", text: values.user?.kycStatus },
               {
                 label: "addressLine1",
                 text: values.user?.address.addressLine1,

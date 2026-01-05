@@ -41,6 +41,7 @@ const columns: GridColDef[] = [
 
 function ListUsersPage() {
   const data = useAppSelector((state) => state.content.users.data);
+  useUsersQuery({ page: 1, limit: 10000 });
   return (
     <Card square>
       <CardHeader

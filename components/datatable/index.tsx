@@ -25,7 +25,10 @@ function DataTable(props: Props) {
       }}
     >
       <DataGrid
-        rows={props.rows.map((item, index) => ({ ...item, id: index + 1 }))}
+        rows={props.rows.map((item, index) => ({
+          ...item,
+          id: item?.id || index + 1,
+        }))}
         columns={props.columns}
         loading={props.loading}
         rowBufferPx={150}
