@@ -33,7 +33,10 @@ interface User {
 interface Membership {
   activeSubscriberCount: number;
   itemType: string;
-  name: string | null;
+  item: {
+    _id: string | null;
+    name: string | null;
+  };
   users: (User | null)[];
 }
 
@@ -61,7 +64,7 @@ const SubscriptionDataGridWithSidebar: React.FC<
   const [drawerOpen, setDrawerOpen] = React.useState(false);
 
   // Flatten data for DataGrid: each row = one day
-  const rows: GridRowsProp = records.map((record) => ({
+  const rows = records.map((record) => ({
     id: record._id,
     date: new Date(record.asOfDate).toLocaleDateString(),
     totalActive: record.totalActiveSubscribers,
@@ -173,7 +176,7 @@ const SubscriptionDataGridWithSidebar: React.FC<
                   <Box key={idx} sx={{ mb: 2 }}>
                     <ListItem>
                       <ListItemText
-                        primary={record.item.name || "N/A"}
+                        primary={(record?.item && record.item.name) || "N/A"}
                         secondary={`Active Subscribers: ${record.activeSubscriberCount}`}
                       />
                     </ListItem>

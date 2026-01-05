@@ -14,6 +14,7 @@ const initialState: UserState = {
   },
   id: null,
   avatarUrl: null,
+  kycStatus: null,
   email: null,
   firstName: null,
   lastName: null,
